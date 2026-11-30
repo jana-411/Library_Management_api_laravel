@@ -16,7 +16,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable,HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * Get the attributes that should be cast.
@@ -28,5 +28,22 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
         ];
+    }
+    public function books()
+    {
+        return $this->belongsToMany(Book::class, 'user_book')
+            ->using(UserBook::class)
+            ->withPivot(['return_date', 'statue', 'pay', 'address']);
+    }
+
+
+    public function profile()
+    {
+        return $this->hasOne(Profile::class);
+    }
+
+    public function favoriteBooks()
+    {
+        return $this->belongsToMany(Book::class, 'favorites');
     }
 }

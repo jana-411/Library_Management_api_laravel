@@ -5,6 +5,21 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
+
 {
-    //
+    protected $guarded = [];
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'user_book')
+            ->using(UserBook::class)
+            ->withPivot(['return_date', 'statue', 'pay', 'address']);
+    }
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'book_catigory');
+    }
+    public function favoriteByUser()
+    {
+        return $this->belongsToMany(User::class, 'favorites');
+    }
 }

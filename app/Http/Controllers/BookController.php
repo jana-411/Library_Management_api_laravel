@@ -2,9 +2,76 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AddBookRequest;
+use App\Http\Requests\BorrowBookRequest;
+use App\Http\Requests\SearchBookRequest;
+use App\Http\Requests\updateBookByAdminRequest;
+use App\Models\Book;
+use App\Models\Category;
+use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BookController extends Controller
 {
-    //
+    public function showBookDetails($bookId)
+    {
+        Auth::user();
+        $book = Book::findorfail($bookId);
+        return response()->json($book, 200); //resources
+
+    }
+
+    public function searchBookByName(SearchBookRequest $request)
+    {
+        Auth::user();
+        $books = Book::where('name', $request->validated());
+        return response()->json($books, 200); //resources
+    }
+    public function searchBookByAuthor(Request $request)
+    {
+        $validatedData = $request->validate([
+            'author' => 'string|required'
+        ]);
+        Auth::user();
+        $books = Book::where('author', $validatedData);
+        return response()->json($books, 200);
+    }
+
+
+    public function searchBookByCategory($CategoryId)
+    {
+        $books = Category::findorfail($CategoryId)->books;
+        return response()->json($books, 200);
+    }
+
+    public function addBookByAdmin(AddBookRequest $request)
+    {
+        Auth::user();
+        $book = Book::create($request->validated());
+        return response()->json(['massege' => 'book added successfully', 'book' => $book], 201);
+    }
+    public function updateBookByAdmin(updateBookByAdminRequest $request, $bookId)
+    {
+        Auth::user();
+        $book = Book::findorfail($bookId);
+        $book->update($request->validated());
+        return response()->json($book, 200);
+    }
+    public function deleteBookByAdmin($bookId)
+    {
+        Auth::user();
+        Book::findorfail($bookId)->delete();
+        return response()->json(null, 204);
+    }
+    public function borrowBook(BorrowBookRequest $request, $bookId)
+    {
+        $user = Auth::user();
+
+        $borrowedBook = $user->books()->attach($bookId, $request->validated());
+        return response()->json([
+            'massege' => 'book borrowed success',
+            'book' => $borrowedBook
+        ], 200);
+    }
 }

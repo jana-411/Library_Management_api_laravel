@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('price');
             $table->integer('quantity');
             $table->string('name');
-            $table->string('description');
+            $table->string('description')->nullable();
         });
     }
 

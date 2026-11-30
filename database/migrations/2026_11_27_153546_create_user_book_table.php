@@ -18,9 +18,8 @@ return new class extends Migration
             $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
             $table->date('return_date');
             $table->string('address');
-            $table->enum('statue',['preparing','sending','recieved']);
-            $table->enum('pay',['payed','notpayed']);
-
+            $table->enum('statue', ['preparing', 'sending', 'recieved']);
+            $table->enum('pay', ['payed', 'notpayed'])->default('notpayed');
         });
     }
 
