@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Book extends Model
 
 {
-    protected $guarded = [];
+    protected $guarded = ['pay'];
     public function users()
     {
         return $this->belongsToMany(User::class, 'user_book')

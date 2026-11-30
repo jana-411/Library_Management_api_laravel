@@ -25,7 +25,7 @@ class BookController extends Controller
     public function searchBookByName(SearchBookRequest $request)
     {
         Auth::user();
-        $books = Book::where('name', $request->validated());
+        $books = Book::where('name', $request->validated())->get();
         return response()->json($books, 200); //resources
     }
     public function searchBookByAuthor(Request $request)
@@ -34,7 +34,7 @@ class BookController extends Controller
             'author' => 'string|required'
         ]);
         Auth::user();
-        $books = Book::where('author', $validatedData);
+        $books = Book::where('author', $validatedData['author'])->get();
         return response()->json($books, 200);
     }
 

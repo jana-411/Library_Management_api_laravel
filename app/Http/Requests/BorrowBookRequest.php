@@ -26,7 +26,7 @@ class BorrowBookRequest extends FormRequest
             'return_date' => 'date|required ',
             'address' => 'required|string  ',
             'statue' => '  required|in:preparing,sending, recieved',
-            'pay' => 'required|in:payed,notpayed',
+
         ];
     }
 }
