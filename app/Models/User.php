@@ -33,7 +33,7 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Book::class, 'user_book')
             ->using(UserBook::class)
-            ->withPivot(['return_date', 'statue', 'address']);
+            ->withPivot(['return_date', 'statue', 'pay', 'address']);
     }
 
 
