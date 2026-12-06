@@ -16,8 +16,8 @@ return new class extends Migration
             $table->timestamps();
             $table->foreignId('user_id')->constrained('users');
             $table->string('address');
-            $table->enum('status',['preparing','sending','recieved'])->default('preparing');
-            $table->enum('pay',['payed','not Payed'])->default('not Payed');
+            $table->enum('status', ['preparing', 'sending', 'recieved'])->default('preparing');
+            $table->enum('pay', ['paid', 'not Paid'])->default('not Paid');
         });
     }
 

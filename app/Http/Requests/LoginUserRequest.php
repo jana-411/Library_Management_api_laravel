@@ -23,8 +23,8 @@ class LoginUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'phone'=>'required|integer',
-            'password'=>'required|integer'
+            'phone' => 'required',
+            'password' => 'required|integer'
         ];
     }
 }

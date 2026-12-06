@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
         User::insert([
             [
                 'name' => 'Sara',
-                'phone' => '0956678991',
+                'phone' => '112',
                 'password' => Hash::make('12345678'),
                 'role' => 'admin',
                 'created_at' => now(),
@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Ahmad',
-                'phone' => '0992222222',
+                'phone' => '123',
                 'password' => Hash::make('12345678'),
                 'role' => 'user',
                 'created_at' => now(),

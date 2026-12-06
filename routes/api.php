@@ -25,5 +25,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     Route::post('addBook', [BookController::class, 'addBookByAdmin'])->middleware('checkUser');
-    Route::post('borrowBooks',[BorrowOrderController::class,'OrderBooks']);
+    Route::post('borrowBooks', [BorrowOrderController::class, 'OrderBooks']);
+    Route::put('updateStatus/{bookId}', [BorrowOrderController::class, 'updateStatusByUser']);
+    Route::put('updatePay/{borrowId}', [BorrowOrderController::class, 'updatePayAndStatusByAdmin'])->middleware('checkUser');
+    Route::get('getUserBorrows', [BorrowOrderController::class, 'getUserBorrows']);
+    Route::get('getUserBorrowsByAdmin', [BorrowOrderController::class, 'getUserBorrowsByAdmin'])->middleware('checkUser');
+    Route::get('getBorrowHistoryByUser', [BorrowOrderController::class, 'getBorrowHistoryByUser']);
+    Route::get('getBorrowHistoryByAdmin', [BorrowOrderController::class, 'getBorrowHistoryByAdmin'])->middleware('checkUser');
+    Route::get('/borrowStatuses', [BorrowOrderController::class, 'getBorrowStatuses']);
+    Route::get('/paymentStatuses', [BorrowOrderController::class, 'getPaymentStatuses']);
 });

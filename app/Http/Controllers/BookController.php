@@ -74,4 +74,23 @@ class BookController extends Controller
             'book' => $borrowedBook
         ], 200);
     }
+    public function getBorrowStatuses()
+    {
+        return response()->json([
+            'statuses' => [
+                'preparing',
+                'sending',
+                'recieved'
+            ]
+        ]);
+    }
+    public function getPaymentStatuses()
+    {
+        return response()->json([
+            'payment_statuses' => [
+                'paid',
+                'not_paid'
+            ]
+        ]);
+    }
 }

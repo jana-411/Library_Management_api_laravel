@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('order_book', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->foreignId('borrow_orders_id')->constrained('borrow_orders');
+            $table->foreignId('borrow_order_id')->constrained('borrow_orders');
             $table->foreignId('book_id')->constrained('books');
+            $table->unique(['borrow_order_id', 'book_id']);
             $table->date('return_date');
         });
     }
