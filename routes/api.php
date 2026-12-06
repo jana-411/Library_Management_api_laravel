@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BorrowOrderController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,5 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     Route::post('addBook', [BookController::class, 'addBookByAdmin'])->middleware('checkUser');
+    Route::post('borrowBooks',[BorrowOrderController::class,'OrderBooks']);
 });

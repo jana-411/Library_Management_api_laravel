@@ -11,15 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_book', function (Blueprint $table) {
+        Schema::create('order_book', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
+            $table->foreignId('borrow_orders_id')->constrained('borrow_orders');
+            $table->foreignId('book_id')->constrained('books');
             $table->date('return_date');
-            $table->string('address');
-            $table->enum('statue', ['preparing', 'sending', 'recieved']);
-            $table->enum('pay', ['payed', 'notpayed'])->default('notpayed');
         });
     }
 
@@ -28,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('user_book');
+        Schema::dropIfExists('order_book');
     }
 };

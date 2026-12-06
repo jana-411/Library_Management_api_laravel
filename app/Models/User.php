@@ -29,13 +29,6 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function books()
-    {
-        return $this->belongsToMany(Book::class, 'user_book')
-            ->using(UserBook::class)
-            ->withPivot(['return_date', 'statue', 'pay', 'address']);
-    }
-
 
     public function profile()
     {
@@ -45,5 +38,8 @@ class User extends Authenticatable
     public function favoriteBooks()
     {
         return $this->belongsToMany(Book::class, 'favorites');
+    }
+    public function borrowOrders(){
+        return $this->hasMany(BorrowOrder::class);
     }
 }
