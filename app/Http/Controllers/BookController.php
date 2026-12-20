@@ -12,6 +12,8 @@ use App\Models\Favorite;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
 
 class BookController extends Controller
 {
@@ -65,18 +67,19 @@ class BookController extends Controller
         Book::findorfail($bookId)->delete();
         return response()->json(null, 204);
     }
-    public function borrowBook(BorrowBookRequest $request, $bookId)
-    {
-        $user = Auth::user();
+    // public function borrowBook(BorrowBookRequest $request, $bookId)
+    // {
+    //     $user = Auth::user();
 
-        $borrowedBook = $user->books()->attach($bookId, $request->validated());
-        $returnDate=Carbon::parse($data['return_date'])
-        return response()->json([
-            'massege' => 'book borrowed success',
-            'the left time to return the book'=> 
-            'book' => $borrowedBook
-        ], 200);
-    }
+    //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
+    //     $returnDate=Carbon::parse($data['return_date'])
+    //     // return response()->json([
+    //         // 'massege' => 'book borrowed success',
+    //         // 'the left time to return the book'=> 
+    //         // 'book' => $borrowedBook
+    //     // ], 200);
+
+    // }
     public function getBorrowStatuses()
     {
         return response()->json([
@@ -125,5 +128,24 @@ class BookController extends Controller
         $books = Book::whereHas('favoriteByUser')->get();
 
         return response()->json($books, 200);
+    }
+    public function getBooksWithCategories()
+    {
+        $books = DB::select("
+        SELECT
+            books.id,
+            books.name,
+            categories.name AS category_name
+        FROM books
+        INNER JOIN book_category
+            ON books.id = book_category.book_id
+        INNER JOIN categories
+            ON book_category.category_id = categories.id
+    ");
+
+        return response()->json([
+            'books' => $books,
+            200
+        ]);
     }
 }
