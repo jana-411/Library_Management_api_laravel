@@ -93,4 +93,9 @@ class BookController extends Controller
             ]
         ]);
     }
+
+    public function showAllBooks(){
+        $books=Book::all();
+        return response()->json($books, 200);
+    }
 }
