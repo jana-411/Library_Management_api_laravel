@@ -8,6 +8,7 @@ use App\Http\Requests\SearchBookRequest;
 use App\Http\Requests\updateBookByAdminRequest;
 use App\Models\Book;
 use App\Models\Category;
+use App\Models\Favorite;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -69,8 +70,10 @@ class BookController extends Controller
         $user = Auth::user();
 
         $borrowedBook = $user->books()->attach($bookId, $request->validated());
+        $returnDate=Carbon::parse($data['return_date'])
         return response()->json([
             'massege' => 'book borrowed success',
+            'the left time to return the book'=> 
             'book' => $borrowedBook
         ], 200);
     }
@@ -93,9 +96,40 @@ class BookController extends Controller
             ]
         ]);
     }
+<<<<<<< HEAD
 
     public function showAllBooks(){
         $books=Book::all();
+=======
+    public function addToFavorite($bookId)
+    {
+        $book = Book::findorfail($bookId);
+        Auth::user()->favoriteBooks()->syncwithoutdetaching($bookId);
+        return response()->json([
+            'massege' => 'book added to favorite ',
+            'book' => $book
+        ], 200);
+    }
+    public function removeFromFavorite($bookId)
+    {
+
+        Book::findorfail($bookId);
+        $user = Auth::user();
+        if (! $user->favoriteBooks()->Where('book_id', $bookId)->exists())
+            return response()->json(['massege' => 'the book isnot in fav '], 404);
+        $user->favoriteBooks()->detach($bookId);
+        return response()->json(['massege' => 'book removed from favorite '], 200);
+    }
+    public function getFavoriteBooks()
+    {
+        $favBooks = Auth::user()->favoriteBooks()->get();
+        return response()->json($favBooks, 200);
+    }
+    public function getFavoriteBooksByAdmin()
+    {
+        $books = Book::whereHas('favoriteByUser')->get();
+
+>>>>>>> e9f62a9 (profile and favor)
         return response()->json($books, 200);
     }
 }

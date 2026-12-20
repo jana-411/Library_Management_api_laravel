@@ -15,11 +15,9 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('address');
+            $table->string('address')->nullable();
             $table->string('bio')->nullable();
             $table->string('image')->nullable();
-
-
         });
     }
 
