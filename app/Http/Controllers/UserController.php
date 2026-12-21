@@ -37,5 +37,9 @@ class UserController extends Controller
         Auth::user()->currentAccessToken()->delete();
         return response()->json(['message' => 'logout successfuly'], 200);
     }
-    
+    public function index (){
+        $users=User::with('profile')->get();
+        return response()->json($users, 200);
+    }
+
 }

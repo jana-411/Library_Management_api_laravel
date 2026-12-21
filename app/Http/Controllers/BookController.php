@@ -19,7 +19,6 @@ class BookController extends Controller
 {
     public function showBookDetails($bookId)
     {
-        Auth::user();
         $book = Book::findorfail($bookId);
         return response()->json($book, 200); //resources
 
@@ -184,5 +183,9 @@ class BookController extends Controller
             ],
             200
         );
+    }
+    public function index(){
+        $books=Book::all();
+        return response()->json($books, 200);
     }
 }

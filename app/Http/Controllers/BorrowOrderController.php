@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\borrowRequest;
 use App\Models\BorrowOrder;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -102,7 +103,7 @@ class BorrowOrderController extends Controller
     public function getUserBorrowsByAdmin()
     {
         Auth::user();
-        $borrows = BorrowOrder::all();
+        $borrows = BorrowOrder::with('user')->get();
         return response()->json($borrows, 200);
     }
     public function getBorrowHistoryByUser()
