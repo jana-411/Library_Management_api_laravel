@@ -13,6 +13,7 @@ Route::get('/user', function (Request $request) {
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 Route::delete('/logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
+Route::get('/books', [BookController::class, 'showAllBooks']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -53,4 +54,11 @@ Route::middleware('auth:sanctum')->group(function () {
         'booksCategories',
         [BookController::class, 'getBooksWithCategories']
     )->middleware('checkUser');
+
+
+
+
+
+
+    Route::post('addCategoryByAdmin', [BookController::class, 'addCategoryByAdmin'])->middleware('checkUser');
 });

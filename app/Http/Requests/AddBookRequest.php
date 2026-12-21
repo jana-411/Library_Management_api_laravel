@@ -23,11 +23,13 @@ class AddBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'string|required',
-            'author'=>'string|required',
-            'price'=>'integer|required',
-            'quantity'=>'integer|required',
-            'description'=>'nullable|paragraph'
+            'name' => 'string|required',
+            'author' => 'string|required',
+            'price' => 'integer|required',
+            'quantity' => 'integer|required',
+            'description' => 'nullable|paragraph',
+            'categories' => ['required', 'array'],
+            'categories.*' => ['exists:categories,id'],
         ];
     }
 }

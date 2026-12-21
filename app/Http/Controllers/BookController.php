@@ -28,8 +28,9 @@ class BookController extends Controller
     public function searchBookByName(SearchBookRequest $request)
     {
         Auth::user();
-        $books = Book::where('name', $request->validated())->get();
-        return response()->json($books, 200); //resources
+        $nameValidated = $request->validated()['name'];
+        $books = Book::where('name', 'LIKE', '%' . $nameValidated . '%')->get();
+        return response()->json($books, 200);
     }
     public function searchBookByAuthor(Request $request)
     {
@@ -37,7 +38,8 @@ class BookController extends Controller
             'author' => 'string|required'
         ]);
         Auth::user();
-        $books = Book::where('author', $validatedData['author'])->get();
+        $auther = $validatedData['author'];
+        $books = Book::where('author', 'LIKE', '%' . $auther . '%')->get();
         return response()->json($books, 200);
     }
 
@@ -51,9 +53,41 @@ class BookController extends Controller
     public function addBookByAdmin(AddBookRequest $request)
     {
         Auth::user();
-        $book = Book::create($request->validated());
-        return response()->json(['massege' => 'book added successfully', 'book' => $book], 201);
+        $data = $request->validated();
+        $categories = $data['categories'];
+        unset($data['categories']);
+
+        $book = Book::create($data);
+        $book->categories()->attach($categories);
+
+        return response()->json(
+            [
+                'massege' => 'book added successfully',
+                'book' => $book->load('categories')
+            ],
+            201
+        );
     }
+    public function addCategoryByAdmin(Request $request)
+    {
+        $validatedData = $request->validate([
+            'name' => 'string|required'
+        ]);
+        $category = Category::create($validatedData);
+        return response()->json([
+            'message' => 'category added successfully',
+            'category' => $category
+        ], 201);
+    }
+
+
+
+
+
+
+
+
+
     public function updateBookByAdmin(updateBookByAdminRequest $request, $bookId)
     {
         Auth::user();
@@ -72,7 +106,7 @@ class BookController extends Controller
     //     $user = Auth::user();
 
     //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
-    //     $returnDate=Carbon::parse($data['return_date'])
+    //     $returnDate=Carbon::parse($data['return_date']);
     //     // return response()->json([
     //         // 'massege' => 'book borrowed success',
     //         // 'the left time to return the book'=> 
@@ -99,6 +133,7 @@ class BookController extends Controller
             ]
         ]);
     }
+
     public function addToFavorite($bookId)
     {
         $book = Book::findorfail($bookId);
@@ -143,9 +178,11 @@ class BookController extends Controller
             ON book_category.category_id = categories.id
     ");
 
-        return response()->json([
-            'books' => $books,
+        return response()->json(
+            [
+                'books' => $books
+            ],
             200
-        ]);
+        );
     }
 }
