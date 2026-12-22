@@ -83,7 +83,7 @@ class BorrowOrderController extends Controller
             'status' => 'sometimes|in:preparing,sending,recieved'
         ]);
         $borrow = BorrowOrder::findOrFail($borrowId);
-        if ($data['status'] == 'sending') {
+        if ($data['status'] == 'sending' && $borrow->status != 'sending') {
             foreach ($borrow->books as $book) {
                 $book->decrement('quantity');
             }

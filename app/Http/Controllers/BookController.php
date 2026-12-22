@@ -43,7 +43,6 @@ class BookController extends Controller
         return response()->json($books, 200);
     }
 
-
     public function searchBookByCategory($CategoryId)
     {
         $books = Category::findorfail($CategoryId)->books;
@@ -56,6 +55,11 @@ class BookController extends Controller
         $data = $request->validated();
         $categories = $data['categories'];
         unset($data['categories']);
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('my photo', 'public');
+            $data['image'] = $path;
+        }
 
         $book = Book::create($data);
         $book->categories()->attach($categories);
@@ -79,14 +83,10 @@ class BookController extends Controller
             'category' => $category
         ], 201);
     }
-
-
-
-
-
-
-
-
+    public function getCategories()
+    {
+        return response()->json(Category::all(), 200);
+    }
 
     public function updateBookByAdmin(updateBookByAdminRequest $request, $bookId)
     {
@@ -101,19 +101,7 @@ class BookController extends Controller
         Book::findorfail($bookId)->delete();
         return response()->json(null, 204);
     }
-    // public function borrowBook(BorrowBookRequest $request, $bookId)
-    // {
-    //     $user = Auth::user();
 
-    //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
-    //     $returnDate=Carbon::parse($data['return_date']);
-    //     // return response()->json([
-    //         // 'massege' => 'book borrowed success',
-    //         // 'the left time to return the book'=> 
-    //         // 'book' => $borrowedBook
-    //     // ], 200);
-
-    // }
     public function getBorrowStatuses()
     {
         return response()->json([
@@ -185,4 +173,18 @@ class BookController extends Controller
             200
         );
     }
+
+    // public function borrowBook(BorrowBookRequest $request, $bookId)
+    // {
+    //     $user = Auth::user();
+
+    //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
+    //     $returnDate=Carbon::parse($data['return_date']);
+    //     // return response()->json([
+    //         // 'massege' => 'book borrowed success',
+    //         // 'the left time to return the book'=> 
+    //         // 'book' => $borrowedBook
+    //     // ], 200);
+
+    // }
 }

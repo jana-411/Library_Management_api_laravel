@@ -46,9 +46,4 @@ class ProfileController extends Controller
             'profile' => $Profile
         ], 200);
     }
-
-
-
-
-    // }
 }

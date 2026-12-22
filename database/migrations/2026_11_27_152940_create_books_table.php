@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('image')->nullable();
             $table->string('author');
             $table->integer('price');
             $table->integer('quantity');
