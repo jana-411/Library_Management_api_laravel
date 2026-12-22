@@ -3,9 +3,12 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
-
+Route::get('/', function () {
+    return response('Laravel is running', 200);
+});
 // Admin Dashboard (session authentication). Merge into your existing routes/web.php.
 Route::prefix('admin')->name('admin.')->group(function () {
+
 
     // Authentication
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
