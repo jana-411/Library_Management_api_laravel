@@ -13,11 +13,8 @@ Route::get('/user', function (Request $request) {
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 Route::delete('/logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
-<<<<<<< HEAD
-Route::get('/books', [BookController::class, 'showAllBooks']);
-Route::get('/users',[UserController::class,'index']);
-=======
->>>>>>> origin/sara-updates
+// Route::get('/books', [BookController::class, 'showAllBooks']);
+// Route::get('/users',[UserController::class,'index']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -60,14 +57,11 @@ Route::middleware('auth:sanctum')->group(function () {
         [BookController::class, 'getBooksWithCategories']
     )->middleware('checkUser');
 
-<<<<<<< HEAD
-=======
 
 
 
     Route::get('getCategories', [BookController::class, 'getCategories']);
 
 
->>>>>>> origin/sara-updates
     Route::post('addCategoryByAdmin', [BookController::class, 'addCategoryByAdmin'])->middleware('checkUser');
 });

@@ -99,21 +99,7 @@ class BookController extends Controller
         Auth::user();
         Book::findorfail($bookId)->delete();
         return response()->json(null, 204);
-    }
-
-<<<<<<< HEAD
-    //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
-    //     $returnDate=Carbon::parse($data['return_date'])
-    //     // return response()->json([
-    //         // 'massege' => 'book borrowed success',
-    //         // 'the left time to return the book'=>
-    //         // 'book' => $borrowedBook
-    //     // ], 200);
-
-    // }
-=======
->>>>>>> origin/sara-updates
-    public function getBorrowStatuses()
+    }    public function getBorrowStatuses()
     {
         return response()->json([
             'statuses' => [
@@ -183,9 +169,7 @@ class BookController extends Controller
             ],
             200
         );
-    }
-<<<<<<< HEAD
-    public function index(){
+    }    public function index(){
         $books=Book::all();
         return response()->json($books, 200);
     }
@@ -208,20 +192,5 @@ class BookController extends Controller
             200
         ]);
     }
-=======
 
-    // public function borrowBook(BorrowBookRequest $request, $bookId)
-    // {
-    //     $user = Auth::user();
-
-    //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
-    //     $returnDate=Carbon::parse($data['return_date']);
-    //     // return response()->json([
-    //         // 'massege' => 'book borrowed success',
-    //         // 'the left time to return the book'=> 
-    //         // 'book' => $borrowedBook
-    //     // ], 200);
-
-    // }
->>>>>>> origin/sara-updates
 }
