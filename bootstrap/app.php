@@ -15,7 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'checkUser' => CheckUserRole::class
+            'checkUser' => CheckUserRole::class,
+             'admin' => \App\Http\Middleware\CheckAdmin::class
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
