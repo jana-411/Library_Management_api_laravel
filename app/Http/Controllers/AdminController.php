@@ -22,6 +22,8 @@ class AdminController extends Controller
 {
     $book = Book::findOrFail($bookId);
 
+    $book->categories()->detach();
+
     $book->delete();
 
     return redirect()
