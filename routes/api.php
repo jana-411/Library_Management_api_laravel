@@ -57,10 +57,5 @@ Route::middleware('auth:sanctum')->group(function () {
         [BookController::class, 'getBooksWithCategories']
     )->middleware('checkUser');
 
-
-
-
-
-
     Route::post('addCategoryByAdmin', [BookController::class, 'addCategoryByAdmin'])->middleware('checkUser');
 });

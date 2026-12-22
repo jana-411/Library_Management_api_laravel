@@ -105,7 +105,7 @@ class BookController extends Controller
     //     $user = Auth::user();
 
     //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
-    //     $returnDate=Carbon::parse($data['return_date']);
+    //     $returnDate=Carbon::parse($data['return_date'])
     //     // return response()->json([
     //         // 'massege' => 'book borrowed success',
     //         // 'the left time to return the book'=>
@@ -187,5 +187,24 @@ class BookController extends Controller
     public function index(){
         $books=Book::all();
         return response()->json($books, 200);
+    }
+    public function getBooksWithCategories()
+    {
+        $books = DB::select("
+        SELECT
+            books.id,
+            books.name,
+            categories.name AS category_name
+        FROM books
+        INNER JOIN book_category
+            ON books.id = book_category.book_id
+        INNER JOIN categories
+            ON book_category.category_id = categories.id
+    ");
+
+        return response()->json([
+            'books' => $books,
+            200
+        ]);
     }
 }
