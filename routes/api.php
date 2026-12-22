@@ -13,8 +13,8 @@ Route::get('/user', function (Request $request) {
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 Route::delete('/logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
-// Route::get('/books', [BookController::class, 'showAllBooks']);
-// Route::get('/users',[UserController::class,'index']);
+Route::get('/books', [BookController::class, 'showAllBooks']);
+Route::get('/users',[UserController::class,'index']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
