@@ -149,27 +149,7 @@ class BookController extends Controller
 
         return response()->json($books, 200);
     }
-    public function getBooksWithCategories()
-    {
-        $books = DB::select("
-        SELECT
-            books.id,
-            books.name,
-            categories.name AS category_name
-        FROM books
-        INNER JOIN book_category
-            ON books.id = book_category.book_id
-        INNER JOIN categories
-            ON book_category.category_id = categories.id
-    ");
-
-        return response()->json(
-            [
-                'books' => $books
-            ],
-            200
-        );
-    }    public function index(){
+       public function index(){
         $books=Book::all();
         return response()->json($books, 200);
     }
