@@ -149,6 +149,7 @@ class BookController extends Controller
 
         return response()->json($books, 200);
     }
+
        public function index(){
         $books=Book::all();
         return response()->json($books, 200);
