@@ -55,14 +55,7 @@ class UserSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now()
             ],
-            [
-                'name' => 'jana',
-                'phone' => '0912345678',
-                'password' => Hash::make('12345678'),
-                'role' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]
+
         ]);
     }
 }
