@@ -14,6 +14,12 @@
         <a href="{{ route('admin.books.create') }}" class="rounded-xl bg-[#155B47] px-5 py-2.5 font-semibold text-white transition hover:bg-[#183B32]">Add Book</a>
     </div>
 
+    @if (session('success'))
+    <div class="mb-5 rounded-xl border border-green-200 bg-green-50 px-5 py-3 text-green-800">
+        {{ session('success') }}
+    </div>
+    @endif
+
     <div class="overflow-x-auto rounded-2xl bg-white shadow-sm">
         <table class="w-full text-left text-sm">
             <thead class="bg-[#E3F5EF]">
@@ -34,9 +40,46 @@
                         <td class="px-5 py-4">{{ $book->author }}</td>
                         <td class="px-5 py-4">{{ $book->price }}</td>
                         <td class="px-5 py-4 {{ $book->quantity > 0 ? '' : 'font-semibold text-red-700' }}">{{ $book->quantity }}</td>
-                        <td class="px-5 py-4 text-right">
-                            <a href="{{ route('admin.books.show', $book->id) }}" class="font-semibold text-[#155B47] hover:underline">View Details</a>
-                        </td>
+                       <td class="px-5 py-4 text-right">
+    <div class="flex items-center justify-end gap-4">
+
+        <a href="{{ route('admin.books.show', $book->id) }}"
+            class="font-semibold text-[#155B47] hover:underline">
+            View Details
+        </a>
+
+        <form action="{{ route('admin.books.destroy', $book->id) }}"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to delete this book?');">
+
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                title="Delete Book"
+                class="cursor-pointer rounded-lg p-2 text-red-600 transition hover:bg-red-50 hover:text-red-800">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="20" height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M3 6h18"/>
+                    <path d="M8 6V4h8v2"/>
+                    <path d="M19 6l-1 14H6L5 6"/>
+                    <path d="M10 11v6"/>
+                    <path d="M14 11v6"/>
+
+                </svg>
+            </button>
+        </form>
+
+    </div>
+</td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="px-5 py-10 text-center text-[#8A9690]">{{ $search !== '' ? 'No books match your search.' : 'No books yet. Use Add Book to create one.' }}</td></tr>

@@ -17,6 +17,17 @@ class AdminController extends Controller
      * Status only moves forward, one step at a time. This stops stock from being
      * taken twice (sending -> preparing -> sending) or skipped.
      */
+
+    public function deleteBook($bookId)
+{
+    $book = Book::findOrFail($bookId);
+
+    $book->delete();
+
+    return redirect()
+        ->route('admin.books.index')
+        ->with('success', 'Book deleted successfully.');
+}
     private const NEXT_STATUSES = [
         'preparing' => ['preparing', 'sending'],
         'sending' => ['sending', 'recieved'],
