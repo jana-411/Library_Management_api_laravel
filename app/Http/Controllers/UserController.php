@@ -18,7 +18,7 @@ class UserController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'phone' => 'required|integer',
+            'phone' => 'required|string',
             'password' => 'required|integer'
         ]);
         if (!Auth::attempt($request->only('phone', 'password')))
