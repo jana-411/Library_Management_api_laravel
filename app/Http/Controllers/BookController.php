@@ -94,12 +94,7 @@ class BookController extends Controller
         $book->update($request->validated());
         return response()->json($book, 200);
     }
-    public function deleteBookByAdmin($bookId)
-    {
-        Auth::user();
-        Book::findorfail($bookId)->delete();
-        return response()->json(null, 204);
-    }    public function getBorrowStatuses()
+        public function getBorrowStatuses()
     {
         return response()->json([
             'statuses' => [

@@ -20,6 +20,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
 
         // Books
+        // Favorite Books
+        Route::get('/favorites', [AdminController::class, 'favoriteBooks'])
+        ->name('favorites.index');
         Route::delete('/books/{bookId}',[AdminController::class,'deleteBook'])->whereNumber('bookId')->name('books.destroy');
         Route::get('/books', [AdminController::class, 'books'])->name('books.index');
         Route::get('/books/create', [AdminController::class, 'createBook'])->name('books.create');
