@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('book_id')->constrained('books');
             $table->unique(['borrow_order_id', 'book_id']);
             $table->date('return_date');
+            $table->date('returned_at')->nullable();
         });
     }
 

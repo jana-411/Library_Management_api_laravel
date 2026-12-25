@@ -22,7 +22,8 @@ class Book extends Model
     {
         return $this->belongsToMany(User::class, 'favorites');
     }
-    public function borrowOrders(){
-        return $this->belongsToMany(BorrowOrder::class,'order_book');
+    public function borrowOrders()
+    {
+        return $this->belongsToMany(BorrowOrder::class, 'order_book')->withPivot('return_at', 'return_date');
     }
 }
