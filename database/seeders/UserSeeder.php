@@ -16,11 +16,11 @@ class UserSeeder extends Seeder
     {
         User::insert([
             [
-                'name' => 'Sara',
+                'name' => 'Jana',
                 'phone' => '0956678991',
                 'password' => Hash::make('12345678'),
                 'role' => 'admin',
-                'email' => 'saradiab2006@gmail.com',
+                'email' => 'janaedlbi@gmail@.com',
                 'created_at' => now(),
                 'updated_at' => now()
             ],
