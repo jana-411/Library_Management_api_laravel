@@ -18,7 +18,6 @@ Route::get('/books', [BookController::class, 'index']);
 Route::get('/users', [UserController::class, 'index']);
 
 
-
 Route::post('verifyotp', [UserController::class, 'verifyOtp']);
 Route::post('resendotp', [UserController::class, 'resendOtp']);
 
@@ -41,7 +40,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('showDetails/{bookId}', [BookController::class, 'showBookDetails']);
 
-//orders and returns
+    //orders and returns
     Route::post('OrderBooks', [BorrowOrderController::class, 'OrderBooks']);
     Route::post('returnBook', [BorrowOrderController::class, 'returnBook']);
 
@@ -56,6 +55,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('addToFavorite/{bookId}', [BookController::class, 'addToFavorite']);
     Route::delete('removeFromFavorite/{bookId}', [BookController::class, 'removeFromFavorite']);
     Route::get('getFavoriteBooks', [BookController::class, 'getFavoriteBooks']);
-    Route::get('booksCategories',[BookController::class, 'getBooksWithCategories']);
+    Route::get('booksCategories', [BookController::class, 'getBooksWithCategories']);
     Route::get('getCategories', [BookController::class, 'getCategories']);
 });

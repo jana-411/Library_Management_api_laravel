@@ -17,15 +17,7 @@ use Illuminate\Support\Facades\DB;
 
 class BookController extends Controller
 {
-    public function showBookDetails($bookId)
-    {
-        $book = Book::findorfail($bookId);
-        return response()->json($book, 200); //resources
-
-    }
-
-
-//searches
+    //searches
     public function searchBookByName(SearchBookRequest $request)
     {
         Auth::user();
@@ -104,41 +96,9 @@ class BookController extends Controller
 
 
     //show all books
-       public function index(){
-        $books=Book::all();
+    public function index()
+    {
+        $books = Book::all();
         return response()->json($books, 200);
     }
-    public function getBooksWithCategories()
-    {
-        $books = DB::select("
-        SELECT
-            books.id,
-            books.name,
-            categories.name AS category_name
-        FROM books
-        INNER JOIN book_category
-            ON books.id = book_category.book_id
-        INNER JOIN categories
-            ON book_category.category_id = categories.id
-    ");
-        return response()->json(
-            [
-                'books' => $books
-            ],
-            200
-        );
-    }
-    // public function borrowBook(BorrowBookRequest $request, $bookId)
-    // {
-    //     $user = Auth::user();
-
-    //     $borrowedBook = $user->books()->attach($bookId, $request->validated());
-    //     $returnDate=Carbon::parse($data['return_date']);
-    //     // return response()->json([
-    //         // 'massege' => 'book borrowed success',
-    //         // 'the left time to return the book'=>
-    //         // 'book' => $borrowedBook
-    //     // ], 200);
-
-    // }
 }

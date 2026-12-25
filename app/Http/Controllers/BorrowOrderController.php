@@ -13,8 +13,8 @@ use Illuminate\Support\Facades\DB;
 class BorrowOrderController extends Controller
 {
 
-//borrow book by user
-public function OrderBooks(borrowRequest $request)
+    //borrow book by user
+    public function OrderBooks(borrowRequest $request)
     {
         $data = $request->validated();
         $user = Auth::user();
@@ -47,7 +47,7 @@ public function OrderBooks(borrowRequest $request)
                 $availableBooks[] = $book;
             }
         }
-          // إذا كل الكتب مستعارة سابقاً
+        // إذا كل الكتب مستعارة سابقاً
         if (empty($availableBooks)) {
             return response()->json([
                 'message' => 'No books available to borrow',
@@ -56,11 +56,17 @@ public function OrderBooks(borrowRequest $request)
             ], 422);
         }
 
-          // إنشاء الطلبية
+        $bookIds = collect($availableBooks)->pluck('book_id');
+        $totalAmount = Book::whereIn('id', $bookIds)->sum('price');
+
+        // إنشاء الطلبية
         $order = $user->borrowOrders()->create([
-            'address' => $data['address']
+            'address' => $data['address'],
+            'total_amount' => $totalAmount,
+            'pay' => 'not_paid'
         ]);
-         // إضافة الكتب المتاحة فقط
+
+        // إضافة الكتب المتاحة فقط
         foreach ($availableBooks as $book) {
 
             $order->books()->attach($book['book_id'], [
@@ -71,13 +77,16 @@ public function OrderBooks(borrowRequest $request)
         return response()->json([
             'message' => 'Borrow order success',
             'order' => $order->load('books'),
+            'total_amount' => $totalAmount,
+            'pay' => $order->pay,
+            'payment_method' => 'cash',
             'already_borrowed' => $alreadyBorrowedBooks,
             'out_of_stock' => $outOfStockBooks
         ], 201);
     }
 
 
-//return book by user
+    //return book by user
     public function returnBook(Request $request)
     {
         $request->validate([
@@ -108,6 +117,10 @@ public function OrderBooks(borrowRequest $request)
                 'message' => 'Book already returned'
             ], 422);
         }
+
+
+
+
 
         DB::transaction(function () use ($order, $book, $request) {
 
@@ -156,7 +169,7 @@ public function OrderBooks(borrowRequest $request)
         return response()->json($borrow, 200);
     }
 
-      public function getPaymentStatuses()
+    public function getPaymentStatuses()
     {
         return response()->json([
             'payment_statuses' => [
@@ -165,7 +178,7 @@ public function OrderBooks(borrowRequest $request)
             ]
         ]);
     }
-  public function getBorrowStatuses()
+    public function getBorrowStatuses()
     {
         return response()->json([
             'statuses' => [
@@ -175,5 +188,4 @@ public function OrderBooks(borrowRequest $request)
             ]
         ]);
     }
-
 }
