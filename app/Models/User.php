@@ -11,7 +11,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'phone', 'password'])]
+#[Fillable([
+    'name',
+    'phone',
+    'password',
+    'email',
+    'otp_code',
+    'otp_expires_at',
+    'email_verified_at',
+])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -39,7 +47,12 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Book::class, 'favorites');
     }
-    public function borrowOrders(){
+    public function borrowOrders()
+    {
         return $this->hasMany(BorrowOrder::class);
+    }
+    public function passwordResetOtp()
+    {
+        return $this->hasOne(PasswordResetOtp::class);
     }
 }

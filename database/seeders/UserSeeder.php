@@ -15,19 +15,22 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::insert([
-            [
-                'name' => 'Sara',
-                'phone' => '0956678991',
-                'password' => Hash::make('12345678'),
-                'role' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
+            // [
+            //     'name' => 'Sara',
+            //     'phone' => '0956678991',
+            //     'password' => Hash::make('12345678'),
+            //     'role' => 'admin',
+            //     'email' => 'saradiab2006@gmail.com',
+            //     'created_at' => now(),
+            //     'updated_at' => now()
+            // ],
             [
                 'name' => 'Ahmad',
                 'phone' => '0992222222',
                 'password' => Hash::make('12345678'),
                 'role' => 'user',
+                'email' => 'ahmad@gmail.com',
+
                 'created_at' => now(),
                 'updated_at' => now()
             ],
@@ -36,33 +39,13 @@ class UserSeeder extends Seeder
                 'phone' => '0993333333',
                 'password' => Hash::make('12345678'),
                 'role' => 'user',
+                'email' => 'lama@gmail.com',
+
                 'created_at' => now(),
                 'updated_at' => now()
             ],
-            [
-                'name' => 'Omar',
-                'phone' => '0994444444',
-                'password' => Hash::make('12345678'),
-                'role' => 'user',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-            [
-                'name' => 'Rana',
-                'phone' => '0995555555',
-                'password' => Hash::make('12345678'),
-                'role' => 'user',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-            [
-                'name' => 'jana',
-                'phone' => '0912345678',
-                'password' => Hash::make('12345678'),
-                'role' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]
+
+
         ]);
     }
 }
