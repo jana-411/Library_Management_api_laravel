@@ -1,4 +1,3 @@
-```blade
 @extends('admin.layouts.app')
 
 @section('title', 'Edit Book')
@@ -208,4 +207,3 @@
     </form>
 
 @endsection
-```
