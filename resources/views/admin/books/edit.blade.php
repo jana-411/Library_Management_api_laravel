@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Edit Book')
+@section('title', 'تعديل الكتاب')
 
 @section('content')
 
@@ -8,16 +8,16 @@
         <div>
             <a href="{{ route('admin.books.index') }}"
                class="text-sm font-semibold text-[#155B47] hover:underline">
-                Back to books
+                العودة إلى الكتب
             </a>
 
            <a href="{{ route('admin.books.edit', $book->id) }}"
    class="inline-block rounded-xl bg-[#155B47] px-6 py-2.5 font-semibold text-white transition hover:bg-[#183B32]">
-    Edit Book
+    تعديل الكتاب
 </a>
 
             <p class="mt-1 text-sm text-[#8A9690]">
-                Update the book information and categories.
+                حدّث معلومات الكتاب وتصنيفاته.
             </p>
         </div>
     </div>
@@ -32,18 +32,19 @@
         {{-- Book Information --}}
         <div>
             <h3 class="mb-5 border-b border-[#183B32]/10 pb-3 font-semibold text-[#155B47]">
-                Book Information
+                معلومات الكتاب
             </h3>
 
             <div class="grid gap-6 sm:grid-cols-2">
 
                 <div>
                     <label for="name" class="mb-1.5 block text-sm font-semibold">
-                        Book Name
+                        اسم الكتاب
                     </label>
 
                     <input id="name"
                            type="text"
+                           dir="auto"
                            name="name"
                            value="{{ old('name', $book->name) }}"
                            required
@@ -57,11 +58,12 @@
 
                 <div>
                     <label for="author" class="mb-1.5 block text-sm font-semibold">
-                        Author
+                        المؤلف
                     </label>
 
                     <input id="author"
                            type="text"
+                           dir="auto"
                            name="author"
                            value="{{ old('author', $book->author) }}"
                            required
@@ -75,7 +77,7 @@
 
                 <div>
                     <label for="price" class="mb-1.5 block text-sm font-semibold">
-                        Price
+                        السعر
                     </label>
 
                     <input id="price"
@@ -94,7 +96,7 @@
 
                 <div>
                     <label for="quantity" class="mb-1.5 block text-sm font-semibold">
-                        Available Quantity
+                        الكمية المتوفرة
                     </label>
 
                     <input id="quantity"
@@ -117,7 +119,7 @@
         {{-- Description --}}
         <div>
             <label for="description" class="mb-1.5 block text-sm font-semibold">
-                Description (optional)
+                الوصف (اختياري)
             </label>
 
             <textarea id="description"
@@ -134,12 +136,12 @@
         {{-- Categories --}}
         <fieldset>
             <legend class="mb-2 font-semibold text-[#155B47]">
-                Book Categories
+                تصنيفات الكتاب
             </legend>
 
             <p class="mb-4 text-sm text-[#8A9690]">
-                Select the categories associated with this book.
-                Uncheck a category to remove it.
+                حدّد التصنيفات المرتبطة بهذا الكتاب.
+                ألغِ تحديد التصنيف لإزالته.
             </p>
 
             @php
@@ -164,7 +166,7 @@
                                class="h-4 w-4 accent-[#155B47]">
 
                         <span class="text-sm font-medium text-[#183B32]">
-                            {{ $category->name ?? 'Category #'.$category->id }}
+                            {{ $category->name ?? 'التصنيف رقم '.$category->id }}
                         </span>
 
                     </label>
@@ -172,7 +174,7 @@
                 @empty
 
                     <p class="text-sm text-[#8A9690]">
-                        No categories available.
+                        لا توجد تصنيفات متاحة.
                     </p>
 
                 @endforelse
@@ -194,12 +196,12 @@
 
             <button type="submit"
                     class="cursor-pointer rounded-xl bg-[#155B47] px-7 py-3 font-semibold text-white transition hover:bg-[#183B32]">
-                Save Changes
+                حفظ التغييرات
             </button>
 
           <a href="{{ route('admin.books.show', $book->id) }}"
    class="rounded-xl border border-[#183B32]/20 px-7 py-3 text-sm font-semibold text-[#155B47] transition hover:bg-[#E3F5EF]">
-    Cancel
+    إلغاء
 </a>
 
         </div>
