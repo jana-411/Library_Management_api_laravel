@@ -14,6 +14,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
 
+
     // Protected pages: "admin" is the alias for CheckAdmin (see README)
     Route::middleware('admin')->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
@@ -28,6 +29,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/books/create', [AdminController::class, 'createBook'])->name('books.create');
         Route::post('/books', [AdminController::class, 'storeBook'])->name('books.store');
         Route::get('/books/{bookId}', [AdminController::class, 'showBook'])->whereNumber('bookId')->name('books.show');
+        Route::put('/books/{bookId}',[AdminController::class,'updateBook'])->whereNumber('bookId')->name('books.update');
+        Route::get('/books/{bookId}/edit', [AdminController::class, 'editBook'])->whereNumber('bookId')->name('books.edit');
 
         // Users
         Route::get('/users', [AdminController::class, 'users'])->name('users.index');

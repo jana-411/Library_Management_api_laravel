@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddBookRequest;
+use App\Http\Requests\updateBookByAdminRequest;
 use App\Models\Book;
 use App\Models\BorrowOrder;
 use App\Models\Category;
@@ -18,14 +19,50 @@ class AdminController extends Controller
      * taken twice (sending -> preparing -> sending) or skipped.
      */
 
-    public function deleteBook($bookId)
+  public function updateBook($bookId, updateBookByAdminRequest $request)
 {
     $book = Book::findOrFail($bookId);
 
+    $data = $request->validated();
+
+    $hasCategories = $request->has('categories_present');
+
+    DB::transaction(function () use ($book, $data, $hasCategories) {
+
+        unset($data['categories_present']);
+
+        $categories = $data['categories'] ?? [];
+
+        unset($data['categories']);
+
+        $book->update($data);
+
+        if ($hasCategories) {
+            $book->categories()->sync($categories);
+        }
+
+    });
+
+ return redirect()
+    ->route('admin.books.show', $book->id)
+    ->with('success', 'Book updated successfully');
+}
+
+
+//كمان هي بتورجيني ال book مع ال category تبعه
+public function editBook($bookId)
+{
+    $book = Book::with('categories')->findOrFail($bookId);
+
+    $categories = Category::all();
+
+    return view('admin.books.edit', compact('book', 'categories'));
+}
+    public function deleteBook($bookId)
+{
+    $book = Book::findOrFail($bookId);
     $book->categories()->detach();
-
     $book->delete();
-
     return redirect()
         ->route('admin.books.index')
         ->with('success', 'Book deleted successfully.');
@@ -63,6 +100,7 @@ class AdminController extends Controller
         return view('admin.books.index', compact('books', 'search'));
     }
 
+    //show book with category
     public function showBook($bookId)
     {
         $book = Book::with('categories')->findOrFail($bookId);

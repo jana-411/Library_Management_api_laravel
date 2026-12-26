@@ -27,7 +27,10 @@ class updateBookByAdminRequest extends FormRequest
             'author' => 'string|sometimes',
             'price' => 'integer|sometimes',
             'quantity' => 'integer|sometimes',
-            'description' => 'nullable|sometimes'
+            'description' => 'nullable|sometimes' ,
+            'categories_present' => 'sometimes|boolean',
+            'categories' => 'sometimes|array',
+            'categories.*' => 'exists:categories,id'
         ];
     }
 }

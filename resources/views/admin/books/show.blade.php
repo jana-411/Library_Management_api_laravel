@@ -4,6 +4,10 @@
 
 @section('content')
     <a href="{{ route('admin.books.index') }}" class="text-sm font-semibold text-[#155B47] hover:underline">Back to books</a>
+   <a href="{{ route('admin.books.edit', $book->id) }}"
+   class="inline-block rounded-xl bg-[#155B47] px-6 py-2.5 font-semibold text-white transition hover:bg-[#183B32]">
+    Edit Book
+</a>
 
     <div class="mt-4 grid gap-6 lg:grid-cols-3">
         <section class="rounded-2xl border-l-8 border-[#155B47] bg-white p-8 shadow-sm lg:col-span-2">
