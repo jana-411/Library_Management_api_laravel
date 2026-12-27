@@ -23,8 +23,9 @@
     </div>
 
     <form method="POST"
-          action="{{ route('admin.books.update', $book->id) }}"
-          class="max-w-4xl space-y-6 rounded-2xl bg-white p-8 shadow-sm">
+      enctype="multipart/form-data"
+      action="{{ route('admin.books.update', $book->id) }}"
+      class="max-w-4xl space-y-6 rounded-2xl bg-white p-8 shadow-sm">
 
         @csrf
         @method('PUT')
@@ -132,6 +133,36 @@
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
         </div>
+
+        <div>
+    <label for="image" class="mb-2 block font-semibold">
+        صورة غلاف الكتاب
+    </label>
+
+    <div class="mb-3">
+        <img
+            src="{{ $book->image
+                ? (\Illuminate\Support\Str::startsWith($book->image, ['http://', 'https://'])
+                    ? $book->image
+                    : \Illuminate\Support\Facades\Storage::url($book->image))
+                : asset('images/book-placeholder.svg') }}"
+            alt="غلاف الكتاب"
+            class="h-48 w-36 rounded-xl border object-cover"
+        >
+    </div>
+
+    <input
+        id="image"
+        type="file"
+        name="image"
+        accept="image/*"
+        class="w-full rounded-xl border border-[#183B32]/15 bg-white px-4 py-3"
+    >
+
+    @error('image')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+</div>
 
         {{-- Categories --}}
         <fieldset>

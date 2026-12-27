@@ -30,7 +30,8 @@ class updateBookByAdminRequest extends FormRequest
             'description' => 'nullable|sometimes' ,
             'categories_present' => 'sometimes|boolean',
             'categories' => 'sometimes|array',
-            'categories.*' => 'exists:categories,id'
+            'categories.*' => 'exists:categories,id',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120'
         ];
     }
 }

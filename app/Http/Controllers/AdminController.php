@@ -19,7 +19,7 @@ class AdminController extends Controller
      * taken twice (sending -> preparing -> sending) or skipped.
      */
 
-  public function updateBook($bookId, updateBookByAdminRequest $request)
+ public function updateBook($bookId, updateBookByAdminRequest $request)
 {
     $book = Book::findOrFail($bookId);
 
@@ -27,25 +27,30 @@ class AdminController extends Controller
 
     $hasCategories = $request->has('categories_present');
 
-    DB::transaction(function () use ($book, $data, $hasCategories) {
+    unset($data['categories_present']);
 
-        unset($data['categories_present']);
+    $categories = $data['categories'] ?? [];
+    unset($data['categories']);
 
-        $categories = $data['categories'] ?? [];
+    if ($request->hasFile('image')) {
+        $data['image'] = $request->file('image')
+            ->store('books', 'public');
+    } else {
+        unset($data['image']);
+    }
 
-        unset($data['categories']);
+    DB::transaction(function () use ($book, $data, $categories, $hasCategories) {
 
         $book->update($data);
 
         if ($hasCategories) {
             $book->categories()->sync($categories);
         }
-
     });
 
- return redirect()
-    ->route('admin.books.show', $book->id)
-    ->with('success', 'Book updated successfully');
+    return redirect()
+        ->route('admin.books.show', $book->id)
+        ->with('success', 'Book updated successfully');
 }
 
 
@@ -116,18 +121,27 @@ public function editBook($bookId)
     }
 
     public function storeBook(AddBookRequest $request)
-    {
-        $data = $request->validated();
-        $categories = $data['categories'];
-        unset($data['categories']);
+{
+    $data = $request->validated();
 
-        DB::transaction(function () use ($data, $categories) {
-            Book::create($data)->categories()->attach($categories);
-        });
+    $categories = $data['categories'];
+    unset($data['categories']);
 
-        return redirect()->route('admin.books.index')->with('success', 'Book added successfully.');
+    if ($request->hasFile('image')) {
+        $data['image'] = $request->file('image')
+            ->store('books', 'public');
+    } else {
+        $data['image'] = null;
     }
 
+    DB::transaction(function () use ($data, $categories) {
+        Book::create($data)->categories()->attach($categories);
+    });
+
+    return redirect()
+        ->route('admin.books.index')
+        ->with('success', 'Book added successfully.');
+}
     public function users()
     {
         $users = User::with('profile')->get();
@@ -135,13 +149,14 @@ public function editBook($bookId)
         return view('admin.users.index', compact('users'));
     }
 
-    public function borrows()
-    {
-        $borrows = BorrowOrder::with('user')->latest()->get();
+   public function borrows()
+{
+    $borrows = BorrowOrder::with(['user', 'books'])
+        ->latest()
+        ->get();
 
-        return view('admin.borrows.index', compact('borrows'));
-    }
-
+    return view('admin.borrows.index', compact('borrows'));
+}
     public function showBorrow($borrowId)
     {
         $borrow = BorrowOrder::with(['user', 'books'])->findOrFail($borrowId);

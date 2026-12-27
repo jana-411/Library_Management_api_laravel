@@ -30,7 +30,7 @@ class AddBookRequest extends FormRequest
             'description' => 'nullable|string|max:255',
             'categories' => ['required', 'array'],
             'categories.*' => ['exists:categories,id'],
-            'image' => 'nullable|image|mimes:png,jpg,jpeg,gif'
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120'
 
         ];
     }

@@ -29,25 +29,55 @@
     <section class="mt-6 overflow-x-auto rounded-2xl bg-white shadow-sm">
         <h2 class="p-6 pb-4 font-serif text-xl font-bold">الكتب المستعارة</h2>
         <table class="w-full text-right text-sm">
-            <thead class="bg-[#E3F5EF]">
-                <tr>
-                    <th class="px-6 py-3">الاسم</th>
-                    <th class="px-6 py-3">المؤلف</th>
-                    <th class="px-6 py-3">السعر</th>
-                    <th class="px-6 py-3">تاريخ الإرجاع</th>
-                </tr>
-            </thead>
+           <thead class="bg-[#E3F5EF]">
+    <tr>
+        <th class="px-6 py-3">الصورة</th>
+        <th class="px-6 py-3">الاسم</th>
+        <th class="px-6 py-3">المؤلف</th>
+        <th class="px-6 py-3">السعر</th>
+        <th class="px-6 py-3">تاريخ الإرجاع</th>
+    </tr>
+</thead>
             <tbody class="divide-y divide-[#183B32]/10">
-                @forelse ($borrow->books as $book)
-                    <tr>
-                        <td class="px-6 py-4 font-semibold"><bdi>{{ $book->name }}</bdi></td>
-                        <td class="px-6 py-4"><bdi>{{ $book->author }}</bdi></td>
-                        <td class="px-6 py-4">{{ $book->price ?? '—' }}</td>
-                        <td class="px-6 py-4"><bdi dir="ltr">{{ $book->pivot->return_date ?? '—' }}</bdi></td>
-                    </tr>
-                @empty
-                    <tr><td colspan="4" class="px-6 py-8 text-center text-[#8A9690]">لا يحتوي هذا الطلب على أي كتب.</td></tr>
-                @endforelse
+              @forelse ($borrow->books as $book)
+    <tr>
+        <td class="px-6 py-4">
+            <img
+                src="{{ $book->image
+                    ? (\Illuminate\Support\Str::startsWith($book->image, ['http://', 'https://'])
+                        ? $book->image
+                        : \Illuminate\Support\Facades\Storage::url($book->image))
+                    : asset('images/book-placeholder.svg') }}"
+                alt="غلاف {{ $book->name }}"
+                class="h-20 w-14 rounded-lg border object-cover"
+            >
+        </td>
+
+        <td class="px-6 py-4 font-semibold">
+            <bdi>{{ $book->name }}</bdi>
+        </td>
+
+        <td class="px-6 py-4">
+            <bdi>{{ $book->author }}</bdi>
+        </td>
+
+        <td class="px-6 py-4">
+            {{ $book->price ?? '—' }}
+        </td>
+
+        <td class="px-6 py-4">
+            <bdi dir="ltr">
+                {{ $book->pivot->return_date ?? '—' }}
+            </bdi>
+        </td>
+    </tr>
+@empty
+    <tr>
+        <td colspan="5" class="px-6 py-8 text-center text-[#8A9690]">
+            لا يحتوي هذا الطلب على أي كتب.
+        </td>
+    </tr>
+@endforelse
             </tbody>
         </table>
     </section>

@@ -3,7 +3,10 @@
 @section('title', 'إضافة كتاب')
 
 @section('content')
-    <form method="POST" action="{{ route('admin.books.store') }}" class="max-w-3xl space-y-6 rounded-2xl bg-white p-8 shadow-sm">
+    <form method="POST"
+      action="{{ route('admin.books.store') }}"
+      enctype="multipart/form-data"
+      class="max-w-3xl space-y-6 rounded-2xl bg-white p-8 shadow-sm">
         @csrf
 
         <div class="grid gap-6 sm:grid-cols-2">
@@ -34,6 +37,16 @@
             <textarea id="description" name="description" rows="4" maxlength="255" class="w-full rounded-xl border border-[#183B32]/15 px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]">{{ old('description') }}</textarea>
             @error('description') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
         </div>
+
+       <div>
+    <label for="image">صورة الكتاب</label>
+    <input
+        type="file"
+        name="image"
+        id="image"
+        accept="image/*"
+    >
+</div>
 
         <fieldset>
             <legend class="mb-2 text-sm font-semibold">التصنيفات (اختر تصنيفًا واحدًا على الأقل)</legend>

@@ -11,6 +11,29 @@
 
     <div class="mt-4 grid gap-6 lg:grid-cols-3">
         <section class="rounded-2xl border-r-8 border-[#155B47] bg-white p-8 shadow-sm lg:col-span-2">
+            <div class="mb-6 flex flex-wrap items-start gap-6">
+
+    <img
+        src="{{ $book->image
+            ? (\Illuminate\Support\Str::startsWith($book->image, ['http://', 'https://'])
+                ? $book->image
+                : \Illuminate\Support\Facades\Storage::url($book->image))
+            : asset('images/book-placeholder.svg') }}"
+        alt="غلاف {{ $book->name }}"
+        class="h-64 w-44 rounded-xl border border-[#183B32]/10 object-cover shadow-sm"
+    >
+
+    <div>
+        <h2 class="font-serif text-3xl font-bold">
+            <bdi>{{ $book->name }}</bdi>
+        </h2>
+
+        <p class="mt-2 text-[#8A9690]">
+            تأليف: <bdi>{{ $book->author }}</bdi>
+        </p>
+    </div>
+
+</div>
             <h2 class="font-serif text-3xl font-bold"><bdi>{{ $book->name }}</bdi></h2>
             <p class="mt-1 text-[#8A9690]">تأليف: <bdi>{{ $book->author }}</bdi></p>
 

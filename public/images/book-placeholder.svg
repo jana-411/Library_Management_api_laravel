@@ -1,0 +1,21 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="400" height="550" viewBox="0 0 400 550">
+    <rect width="400" height="550" rx="20" fill="#E3F5EF"/>
+    <rect x="45" y="45" width="310" height="460"
+          rx="14" fill="#BCE9E0"/>
+    <g fill="#155B47">
+        <rect x="125" y="190" width="35" height="155" rx="5"/>
+        <rect x="170" y="165" width="35" height="180" rx="5"/>
+        <rect x="215" y="205" width="35" height="140" rx="5"/>
+        <rect x="105" y="345" width="170" height="10"/>
+    </g>
+    <text x="200" y="405" text-anchor="middle"
+          font-size="25" font-weight="bold" fill="#183B32">
+        Library
+    </text>
+    <text x="200" y="440" text-anchor="middle"
+          font-size="16" fill="#183B32">
+        No Cover Available
+    </text>
+</svg>

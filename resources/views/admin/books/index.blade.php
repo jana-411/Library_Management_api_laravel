@@ -25,6 +25,7 @@
             <thead class="bg-[#E3F5EF]">
                 <tr>
                     <th class="px-5 py-3">المعرّف</th>
+                    <th class="px-5 py-3">الصورة</th>
                     <th class="px-5 py-3">الاسم</th>
                     <th class="px-5 py-3">المؤلف</th>
                     <th class="px-5 py-3">السعر</th>
@@ -36,6 +37,17 @@
                 @forelse ($books as $book)
                     <tr class="transition hover:bg-[#F8F2E8]/60">
                         <td class="px-5 py-4 text-[#8A9690]">{{ $book->id }}</td>
+                        <td class="px-5 py-3">
+    <img
+        src="{{ $book->image
+            ? (\Illuminate\Support\Str::startsWith($book->image, ['http://', 'https://'])
+                ? $book->image
+                : \Illuminate\Support\Facades\Storage::url($book->image))
+            : asset('images/book-placeholder.svg') }}"
+        alt="غلاف {{ $book->name }}"
+        class="h-16 w-12 rounded-lg border object-cover"
+    >
+</td>
                         <td class="px-5 py-4 font-semibold"><bdi>{{ $book->name }}</bdi></td>
                         <td class="px-5 py-4"><bdi>{{ $book->author }}</bdi></td>
                         <td class="px-5 py-4">{{ $book->price }}</td>
@@ -82,7 +94,7 @@
 </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-5 py-10 text-center text-[#8A9690]">{{ $search !== '' ? 'لا توجد كتب تطابق بحثك.' : 'لا توجد كتب بعد. استخدم «إضافة كتاب» لإنشاء كتاب.' }}</td></tr>
+                    <tr><td colspan="7" class="px-5 py-10 text-center text-[#8A9690]">{{ $search !== '' ? 'لا توجد كتب تطابق بحثك.' : 'لا توجد كتب بعد. استخدم «إضافة كتاب» لإنشاء كتاب.' }}</td></tr>
                 @endforelse
             </tbody>
         </table>
