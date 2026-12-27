@@ -7,12 +7,29 @@
 
     <div class="mt-4 grid gap-6 lg:grid-cols-2">
         <section class="rounded-2xl bg-white p-6 shadow-sm">
-            <h2 class="font-serif text-xl font-bold">المستخدم</h2>
-            <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
-                <dt class="text-[#8A9690]">الاسم</dt><dd class="font-semibold"><bdi>{{ $borrow->user?->name ?? '—' }}</bdi></dd>
-                <dt class="text-[#8A9690]">رقم الهاتف</dt><dd class="font-semibold"><bdi dir="ltr">{{ $borrow->user?->phone ?? '—' }}</bdi></dd>
-            </dl>
-        </section>
+    <h2 class="font-serif text-xl font-bold">المستخدم</h2>
+
+    <div class="mt-5 flex items-center gap-4">
+        <img
+            src="{{ $borrow->user?->profile?->image
+                ? (\Illuminate\Support\Str::startsWith($borrow->user->profile->image, ['http://', 'https://'])
+                    ? $borrow->user->profile->image
+                    : \Illuminate\Support\Facades\Storage::url($borrow->user->profile->image))
+                : asset('images/avatar.jpg') }}"
+            alt="صورة المستخدم"
+            class="h-20 w-20 rounded-full border border-[#183B32]/15 object-cover"
+        >
+        <div>
+            <p class="font-semibold">
+                <bdi>{{ $borrow->user?->name ?? '—' }}</bdi>
+            </p>
+
+            <p class="mt-2 text-sm text-[#8A9690]">
+                <bdi dir="ltr">{{ $borrow->user?->phone ?? '—' }}</bdi>
+            </p>
+        </div>
+    </div>
+</section>
 
         <section class="rounded-2xl bg-white p-6 shadow-sm">
             <h2 class="font-serif text-xl font-bold">طلب الاستعارة</h2>

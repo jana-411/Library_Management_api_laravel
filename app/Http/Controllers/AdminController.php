@@ -149,21 +149,28 @@ public function editBook($bookId)
         return view('admin.users.index', compact('users'));
     }
 
-   public function borrows()
+  public function borrows()
 {
-    $borrows = BorrowOrder::with(['user', 'books'])
+    $borrows = BorrowOrder::with([
+        'user.profile',
+        'books'
+    ])
         ->latest()
         ->get();
 
     return view('admin.borrows.index', compact('borrows'));
 }
     public function showBorrow($borrowId)
-    {
-        $borrow = BorrowOrder::with(['user', 'books'])->findOrFail($borrowId);
-        $allowedStatuses = $this->allowedStatuses($borrow->status);
+{
+    $borrow = BorrowOrder::with([
+        'user.profile',
+        'books'
+    ])->findOrFail($borrowId);
 
-        return view('admin.borrows.show', compact('borrow', 'allowedStatuses'));
-    }
+    $allowedStatuses = $this->allowedStatuses($borrow->status);
+
+    return view('admin.borrows.show', compact('borrow', 'allowedStatuses'));
+}
 
     public function updateBorrow(Request $request, $borrowId)
     {

@@ -8,6 +8,7 @@
             <thead class="bg-[#E3F5EF]">
                 <tr>
                     <th class="px-4 py-3">المعرّف</th>
+                    <th class="px-4 py-3">الصورة</th>
                     <th class="px-4 py-3">المستخدم</th>
                     <th class="px-4 py-3">الهاتف</th>
                     <th class="px-4 py-3">العنوان</th>
@@ -21,6 +22,17 @@
                 @forelse ($borrows as $borrow)
                     <tr class="transition hover:bg-[#F8F2E8]/60">
                         <td class="px-4 py-4 text-[#8A9690]">{{ $borrow->id }}</td>
+                        <td class="px-4 py-4">
+    <img
+        src="{{ $borrow->user?->profile?->image
+            ? (\Illuminate\Support\Str::startsWith($borrow->user->profile->image, ['http://', 'https://'])
+                ? $borrow->user->profile->image
+                : \Illuminate\Support\Facades\Storage::url($borrow->user->profile->image))
+            : asset('images/avatar.jpg') }}"
+        alt="صورة المستخدم"
+        class="h-12 w-12 rounded-full border border-[#183B32]/15 object-cover"
+    >
+</td>
                         <td class="px-4 py-4 font-semibold"><bdi>{{ $borrow->user?->name ?? '—' }}</bdi></td>
                         <td class="px-4 py-4"><bdi dir="ltr">{{ $borrow->user?->phone ?? '—' }}</bdi></td>
                         <td class="px-4 py-4"><bdi>{{ $borrow->address }}</bdi></td>
@@ -36,7 +48,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" class="px-4 py-10 text-center text-[#8A9690]">لا توجد طلبات استعارة بعد.</td></tr>
+                    <tr><td colspan="9" class="px-4 py-10 text-center text-[#8A9690]">لا توجد طلبات استعارة بعد.</td></tr>
                 @endforelse
             </tbody>
         </table>
