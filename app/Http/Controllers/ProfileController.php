@@ -37,13 +37,37 @@ class ProfileController extends Controller
     }
 
     public function updateProfile(UpdateProfileRequest $request)
-    {
-        $Profile = Auth::user()->profile;
-        $Profile->update($request->validated());
+{
+    $user = Auth::user();
 
-        return response()->json([
-            'massege' => 'profile updated',
-            'profile' => $Profile
-        ], 200);
+    $profile = $user->profile;
+
+    $data = $request->validated();
+
+    // Remove image from data to handle file storage separately
+    unset($data['image']);
+
+    // Store the uploaded image
+    if ($request->hasFile('image')) {
+
+        // Delete old image if it exists
+        if (
+            $profile->image &&
+            !str_starts_with($profile->image, '/tmp/') &&
+            Storage::disk('public')->exists($profile->image)
+        ) {
+            Storage::disk('public')->delete($profile->image);
+        }
+
+        $data['image'] = $request->file('image')
+            ->store('profiles', 'public');
     }
+
+    $profile->update($data);
+
+    return response()->json([
+        'message' => 'Profile updated successfully',
+        'profile' => $profile->fresh()
+    ], 200);
+}
 }
