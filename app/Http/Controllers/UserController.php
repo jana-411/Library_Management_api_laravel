@@ -52,7 +52,7 @@ class UserController extends Controller
                 'message' => 'Please verify your email before logging in.'
             ], 403);
         }
-
+        $user->tokens()->delete();
         $token = $user->createToken('auth_token')->plainTextToken;
         return response()->json([
             'message' => 'login successfuly',
@@ -114,9 +114,11 @@ class UserController extends Controller
             'otp_code' => null,
             'otp_expires_at' => null,
         ]);
+        $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Email verified successfully'
+            'message' => 'Email verified successfully',
+            'token' => $token
         ], 200);
     }
 
