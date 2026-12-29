@@ -20,7 +20,7 @@ class AdminBorrowController extends Controller
 {
     $borrows = BorrowOrder::with([
         'user.profile',
-        'books'
+        'books.auther'
     ])
         ->latest()
         ->get();
@@ -31,7 +31,7 @@ class AdminBorrowController extends Controller
 {
     $borrow = BorrowOrder::with([
         'user.profile',
-        'books'
+        'books.auther'
     ])->findOrFail($borrowId);
 
     $allowedStatuses = $this->allowedStatuses($borrow->status);

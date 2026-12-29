@@ -25,6 +25,12 @@
             <a href="{{ route('admin.books.index') }}" class="rounded-xl px-4 py-2.5 font-medium transition {{ request()->routeIs('admin.books.*') ? 'bg-[#155B47] text-white shadow-sm' : 'hover:bg-white/60' }}">الكتب</a>
             <a href="{{ route('admin.users.index') }}" class="rounded-xl px-4 py-2.5 font-medium transition {{ request()->routeIs('admin.users.*') ? 'bg-[#155B47] text-white shadow-sm' : 'hover:bg-white/60' }}">المستخدمون</a>
             <a href="{{ route('admin.borrows.index') }}" class="rounded-xl px-4 py-2.5 font-medium transition {{ request()->routeIs('admin.borrows.*') ? 'bg-[#155B47] text-white shadow-sm' : 'hover:bg-white/60' }}">الاستعارات</a>
+              <a href="{{ route('admin.authors.index') }}" class="rounded-xl px-4 py-2.5 font-medium transition {{ request()->routeIs('admin.authors.*') ? 'bg-[#155B47] text-white shadow-sm' : 'hover:bg-white/60' }}">المؤلفون</a>
+              <a href="{{ route('admin.categories.index') }}"
+   class="rounded-xl px-4 py-2.5 font-medium transition {{ request()->routeIs('admin.categories.*') ? 'bg-[#155B47] text-white shadow-sm' : 'hover:bg-white/60' }}">
+    التصنيفات
+</a>
+
             <form method="POST" action="{{ route('admin.logout') }}" class="md:mt-6">
                 @csrf
                 <button type="submit" class="w-full cursor-pointer rounded-xl px-4 py-2.5 text-right font-medium transition hover:bg-white/60">تسجيل الخروج</button>

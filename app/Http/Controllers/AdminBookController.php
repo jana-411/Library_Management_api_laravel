@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddBookRequest;
 use App\Http\Requests\updateBookByAdminRequest;
+use App\Models\Auther;
 use App\Models\Book;
 use App\Models\BorrowOrder;
 use App\Models\Category;
@@ -56,8 +57,9 @@ public function editBook($bookId)
     $book = Book::with('categories')->findOrFail($bookId);
 
     $categories = Category::all();
+    $authors = Auther::orderBy('id')->get();
 
-    return view('admin.books.edit', compact('book', 'categories'));
+    return view('admin.books.edit', compact('book', 'categories','authors'));
 }
  public function deleteBook($bookId)
 {
@@ -86,24 +88,27 @@ public function editBook($bookId)
     }
       public function showBook($bookId)
     {
-        $book = Book::with('categories')->findOrFail($bookId);
-
+        $book = Book::with(['categories','auther'])->findOrFail($bookId);
         return view('admin.books.show', compact('book'));
     }
 
-     public function createBook()
-    {
-        $categories = Category::orderBy('id')->get();
+   public function createBook()
+{
+    $categories = Category::orderBy('id')->get();
 
-        return view('admin.books.create', compact('categories'));
-    }
+    $authors = Auther::orderBy('id')->get();
+
+    return view('admin.books.create', compact('categories', 'authors'));
+}
 
      public function storeBook(AddBookRequest $request)
 {
     $data = $request->validated();
 
     $categories = $data['categories'];
+    $author_id=$data['auther_id'];
     unset($data['categories']);
+    unset($data['auther_id']);
 
     if ($request->hasFile('image')) {
         $data['image'] = $request->file('image')
@@ -112,8 +117,11 @@ public function editBook($bookId)
         $data['image'] = null;
     }
 
-    DB::transaction(function () use ($data, $categories) {
-        Book::create($data)->categories()->attach($categories);
+    DB::transaction(function () use ($data, $categories,$author_id) {
+        $book=Book::create($data);
+        $book->categories()->attach($categories);
+        $book->auther()->associate($author_id);
+        $book->save();
     });
 
     return redirect()

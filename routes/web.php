@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminAuthorController;
 use App\Http\Controllers\AdminBookController;
 use App\Http\Controllers\AdminBorrowController;
+use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminUsersController;
 use Illuminate\Support\Facades\Route;
@@ -39,5 +41,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/borrows', [AdminBorrowController::class, 'borrows'])->name('borrows.index');
         Route::get('/borrows/{borrowId}', [AdminBorrowController::class, 'showBorrow'])->whereNumber('borrowId')->name('borrows.show');
         Route::put('/borrows/{borrowId}', [AdminBorrowController::class, 'updateBorrow'])->whereNumber('borrowId')->name('borrows.update');
+
+        //authors
+        Route::get('/authors',[AdminAuthorController::class,'authors'])->name('authors.index');
+        Route::get('/authors/create', [AdminAuthorController::class, 'createAuthor'])
+        ->name('authors.create');
+
+        Route::post('/authors', [AdminAuthorController::class, 'storeAuthor'])
+        ->name('authors.store');
+
+        //categories
+        Route::get('/categories', [AdminCategoryController::class, 'categories'])
+    ->name('categories.index');
+
+Route::get('/categories/create', [AdminCategoryController::class, 'createCategory'])
+    ->name('categories.create');
+
+Route::post('/categories', [AdminCategoryController::class, 'storeCategory'])
+    ->name('categories.store');
     });
 });

@@ -29,13 +29,13 @@
         </h2>
 
         <p class="mt-2 text-[#8A9690]">
-            تأليف: <bdi>{{ $book->author }}</bdi>
+            تأليف: <bdi>{{ $book->auther->name }}</bdi>
         </p>
     </div>
 
 </div>
             <h2 class="font-serif text-3xl font-bold"><bdi>{{ $book->name }}</bdi></h2>
-            <p class="mt-1 text-[#8A9690]">تأليف: <bdi>{{ $book->author }}</bdi></p>
+            <p class="mt-1 text-[#8A9690]">تأليف: <bdi>{{ $book->auther->name }}</bdi></p>
 
             <h3 class="mt-8 font-semibold">الوصف</h3>
             <p class="mt-2 max-w-prose whitespace-pre-line leading-relaxed text-right" style="unicode-bidi: plaintext">{{ $book->description ?: 'لا يوجد وصف.' }}</p>

@@ -49,7 +49,7 @@
     >
 </td>
                         <td class="px-5 py-4 font-semibold"><bdi>{{ $book->name }}</bdi></td>
-                        <td class="px-5 py-4"><bdi>{{ $book->author }}</bdi></td>
+                        <td class="px-5 py-4"><bdi>{{$book->auther->name}}</bdi></td>
                         <td class="px-5 py-4">{{ $book->price }}</td>
                         <td class="px-5 py-4 {{ $book->quantity > 0 ? '' : 'font-semibold text-red-700' }}">{{ $book->quantity }}</td>
                        <td class="px-5 py-4 text-left">

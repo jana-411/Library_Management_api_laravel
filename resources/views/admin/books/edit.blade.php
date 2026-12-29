@@ -57,24 +57,31 @@
                     @enderror
                 </div>
 
-                <div>
-                    <label for="author" class="mb-1.5 block text-sm font-semibold">
-                        المؤلف
-                    </label>
+               <div>
+    <label for="auther_id" class="mb-1.5 block text-sm font-semibold">
+        المؤلف
+    </label>
 
-                    <input id="author"
-                           type="text"
-                           dir="auto"
-                           name="author"
-                           value="{{ old('author', $book->author) }}"
-                           required
-                           maxlength="255"
-                           class="w-full rounded-xl border border-[#183B32]/15 px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]">
+    <select
+        id="auther_id"
+        name="auther_id"
+        required
+        class="w-full rounded-xl border border-[#183B32]/15 bg-white px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]"
+    >
+        <option value="">اختر المؤلف</option>
 
-                    @error('author')
-                        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                    @enderror
-                </div>
+        @foreach ($authors as $author)
+            <option value="{{ $author->id }}"
+                @selected(old('auther_id', $book->auther_id) == $author->id)>
+                {{ $author->name }}
+            </option>
+        @endforeach
+    </select>
+
+    @error('auther_id')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+</div>
 
                 <div>
                     <label for="price" class="mb-1.5 block text-sm font-semibold">

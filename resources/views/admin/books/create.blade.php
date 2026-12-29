@@ -15,11 +15,32 @@
                 <input id="name" type="text" name="name" value="{{ old('name') }}" required maxlength="255" class="w-full rounded-xl border border-[#183B32]/15 px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]">
                 @error('name') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
             </div>
+
             <div>
-                <label for="author" class="mb-1.5 block text-sm font-semibold">المؤلف</label>
-                <input id="author" type="text" name="author" value="{{ old('author') }}" required maxlength="255" class="w-full rounded-xl border border-[#183B32]/15 px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]">
-                @error('author') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
-            </div>
+    <label for="auther_id" class="mb-1.5 block text-sm font-semibold">
+        المؤلف
+    </label>
+
+    <select
+        id="auther_id"
+        name="auther_id"
+        required
+        class="w-full rounded-xl border border-[#183B32]/15 bg-white px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]"
+    >
+        <option value="">اختر المؤلف</option>
+
+        @foreach ($authors as $author)
+            <option value="{{ $author->id }}"
+                @selected(old('auther_id') == $author->id)>
+                {{ $author->name }}
+            </option>
+        @endforeach
+    </select>
+
+    @error('auther_id')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+</div>
             <div>
                 <label for="price" class="mb-1.5 block text-sm font-semibold">السعر</label>
                 <input id="price" type="number" name="price" value="{{ old('price') }}" required min="0" step="1" class="w-full rounded-xl border border-[#183B32]/15 px-4 py-2.5 focus:border-[#155B47] focus:outline-none focus:ring-2 focus:ring-[#BCE9E0]">
