@@ -115,12 +115,11 @@
             <div class="flex flex-wrap gap-3">
                 <select id="status" name="status" required class="flex-1 rounded-xl border border-[#183B32]/15 bg-white px-4 py-2.5">
                     @foreach (['preparing', 'sending', 'recieved'] as $status)
-                        <option value="{{ $status }}" @selected($borrow->status === $status) @disabled(! in_array($status, $allowedStatuses))>{{ ['preparing' => 'قيد التجهيز', 'sending' => 'قيد التوصيل', 'recieved' => 'تم الاستلام'][$status ?? ''] ?? $status }}</option>
+                        <option value="{{ $status }}" @selected($borrow->status === $status) @disabled(! in_array($status, $allowedStatuses))>{{ ['preparing' => 'قيد التحضير', 'sending' => 'تم الارسال', 'recieved' => 'مستلمة'][$status ?? ''] ?? $status }}</option>
                     @endforeach
                 </select>
                 <button type="submit" class="cursor-pointer rounded-xl bg-[#155B47] px-5 py-2.5 font-semibold text-white transition hover:bg-[#183B32]">حفظ الحالة</button>
             </div>
-            <p class="mt-2 text-sm text-[#8A9690]">تتقدّم الحالة خطوة واحدة في كل مرة. يؤدي تغييرها إلى «قيد التوصيل» إلى خصم الكتب من المخزون.</p>
             @error('status') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
         </form>
 
