@@ -11,6 +11,7 @@
                 <a href="{{ route('admin.books.index') }}" class="px-2 text-sm underline">مسح</a>
             @endif
         </form>
+
         <a href="{{ route('admin.books.create') }}" class="rounded-xl bg-[#155B47] px-5 py-2.5 font-semibold text-white transition hover:bg-[#183B32]">إضافة كتاب</a>
     </div>
 
@@ -19,6 +20,44 @@
         {{ session('success') }}
     </div>
     @endif
+
+    {{-- Categories Filter --}}
+<div class="mt-6">
+    <h3 class="mb-3 font-bold text-[#183B32]">
+        تصفية حسب التصنيف
+    </h3>
+
+    <div class="flex flex-wrap gap-3">
+
+        {{-- All Categories --}}
+        <a href="{{ route('admin.books.index', ['search' => $search ?: null]) }}"
+           class="rounded-xl px-5 py-3 font-semibold transition
+           {{ !$categoryId
+                ? 'bg-[#155B47] text-white'
+                : 'bg-white text-[#155B47] border border-[#BCE9E0] hover:bg-[#E3F5EF]' }}">
+
+            كل الكتب
+        </a>
+
+        @foreach($categories as $category)
+
+            <a href="{{ route('admin.books.index', [
+                    'category' => $category->id,
+                    'search' => $search ?: null
+                ]) }}"
+               class="rounded-xl px-5 py-3 font-semibold transition
+               {{ $categoryId == $category->id
+                    ? 'bg-[#155B47] text-white'
+                    : 'bg-white text-[#155B47] border border-[#BCE9E0] hover:bg-[#E3F5EF]' }}">
+
+                {{ $category->name }}
+
+            </a>
+
+        @endforeach
+
+    </div>
+</div>
 
     <div class="overflow-x-auto rounded-2xl bg-white shadow-sm">
         <table class="w-full text-right text-sm">

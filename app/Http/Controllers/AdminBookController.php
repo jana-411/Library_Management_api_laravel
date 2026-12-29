@@ -70,22 +70,35 @@ public function editBook($bookId)
         ->route('admin.books.index')
         ->with('success', 'Book deleted successfully.');
 }
- public function books(Request $request)
-    {
-        $search = trim((string) $request->query('search'));
+public function books(Request $request)
+{
+    $search = trim((string) $request->query('search'));
+    $categoryId = $request->query('category');
 
-        $books = Book::query()
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($query) use ($search) {
-                    $query->where('name', 'like', "%{$search}%")
-                        ->orWhere('author', 'like', "%{$search}%");
-                });
-            })
-            ->orderBy('id')
-            ->get();
+    $categories = Category::orderBy('id')->get();
 
-        return view('admin.books.index', compact('books', 'search'));
-    }
+    $books = Book::query()
+        ->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('author', 'like', "%{$search}%");
+            });
+        })
+        ->when($categoryId, function ($query) use ($categoryId) {
+            $query->whereHas('categories', function ($query) use ($categoryId) {
+                $query->where('categories.id', $categoryId);
+            });
+        })
+        ->orderBy('id')
+        ->get();
+
+    return view('admin.books.index', compact(
+        'books',
+        'search',
+        'categories',
+        'categoryId'
+    ));
+}
       public function showBook($bookId)
     {
         $book = Book::with(['categories','auther'])->findOrFail($bookId);
