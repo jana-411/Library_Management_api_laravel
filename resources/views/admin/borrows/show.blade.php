@@ -52,7 +52,8 @@
         <th class="px-6 py-3">الاسم</th>
         <th class="px-6 py-3">المؤلف</th>
         <th class="px-6 py-3">السعر</th>
-        <th class="px-6 py-3">تاريخ الإرجاع</th>
+        <th class="px-6 py-3"> تاريخ الإرجاع المتوقع</th>
+        <th class="px-6 py-3">تاريخ الإرجاع الفعلي</th>
     </tr>
 </thead>
             <tbody class="divide-y divide-[#183B32]/10">
@@ -87,10 +88,16 @@
                 {{ $book->pivot->return_date ?? '—' }}
             </bdi>
         </td>
+           <td class="px-6 py-4">
+    <bdi dir="ltr">
+        {{ $book->pivot->returned_at ?? 'لم يُرجع بعد' }}
+    </bdi>
+</td>
     </tr>
+
 @empty
     <tr>
-        <td colspan="5" class="px-6 py-8 text-center text-[#8A9690]">
+        <td colspan="6" class="px-6 py-8 text-center text-[#8A9690]">
             لا يحتوي هذا الطلب على أي كتب.
         </td>
     </tr>
