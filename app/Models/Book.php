@@ -26,4 +26,8 @@ class Book extends Model
     {
         return $this->belongsToMany(BorrowOrder::class, 'order_book')->withPivot('return_at', 'return_date');
     }
+    public function auther()
+    {
+        return $this->belongsTo(Auther::class);
+    }
 }

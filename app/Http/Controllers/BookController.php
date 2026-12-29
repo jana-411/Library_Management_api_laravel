@@ -26,14 +26,18 @@ class BookController extends Controller
         return response()->json($books, 200);
     }
 
-    public function searchBookByAuthor(Request $request)
+    public function searchBookByAuther(Request $request)
     {
         $validatedData = $request->validate([
-            'author' => 'string|required'
+            'auther' => 'required|string'
         ]);
-        Auth::user();
-        $auther = $validatedData['author'];
-        $books = Book::where('author', 'LIKE', '%' . $auther . '%')->get();
+
+        $auther = $validatedData['auther'];
+
+        $books = Book::whereHas('auther', function ($query) use ($auther) {
+            $query->where('name', 'LIKE', '%' . $auther . '%');
+        })->get();
+
         return response()->json($books, 200);
     }
 
@@ -47,25 +51,6 @@ class BookController extends Controller
     public function getCategories()
     {
         return response()->json(Category::all(), 200);
-    }
-    public function getBorrowStatuses()
-    {
-        return response()->json([
-            'statuses' => [
-                'preparing',
-                'sending',
-                'recieved'
-            ]
-        ]);
-    }
-    public function getPaymentStatuses()
-    {
-        return response()->json([
-            'payment_statuses' => [
-                'paid',
-                'not_paid'
-            ]
-        ]);
     }
 
     //favs
@@ -98,7 +83,13 @@ class BookController extends Controller
     //show all books
     public function index()
     {
-        $books = Book::all();
+        $books = Book::with('auther')->get();
         return response()->json($books, 200);
+    }
+    public function showBookDetails($id)
+    {
+        $book = Book::with('auther')->findOrFail($id);
+
+        return response()->json($book, 200);
     }
 }

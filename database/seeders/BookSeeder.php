@@ -16,70 +16,70 @@ class BookSeeder extends Seeder
         Book::insert([
             [
                 'name' => 'Clean Code',
-                'author' => 'Robert Martin',
+                'auther_id' => 1,
                 'price' => 25,
                 'quantity' => 10,
                 'description' => 'A book about clean programming'
             ],
             [
                 'name' => 'Java Programming',
-                'author' => 'John Smith',
+                'auther_id' => 1,
                 'price' => 30,
                 'quantity' => 15,
                 'description' => 'Learn Java programming'
             ],
             [
                 'name' => 'Database Systems',
-                'author' => 'Thomas Connolly',
+                'auther_id' => 4,
                 'price' => 40,
                 'quantity' => 8,
                 'description' => 'Introduction to databases'
             ],
             [
                 'name' => 'Laravel Guide',
-                'author' => 'Taylor Otwell',
+                'auther_id' => 4,
                 'price' => 35,
                 'quantity' => 12,
                 'description' => 'Learn Laravel framework'
             ],
             [
                 'name' => 'Python Basics',
-                'author' => 'Mark Lutz',
+                'auther_id' => 3,
                 'price' => 20,
                 'quantity' => 20,
                 'description' => 'Learn Python'
             ],
             [
                 'name' => 'C++ Programming',
-                'author' => 'Bjarne Stroustrup',
+                'auther_id' => 3,
                 'price' => 45,
                 'quantity' => 7,
                 'description' => 'Learn C++'
             ],
             [
                 'name' => 'Algorithms',
-                'author' => 'Robert Sedgewick',
+                'auther_id' => 2,
                 'price' => 50,
                 'quantity' => 5,
                 'description' => 'Algorithms and data structures'
             ],
             [
                 'name' => 'HTML and CSS',
-                'author' => 'Jon Duckett',
+                'auther_id' => 2,
                 'price' => 15,
                 'quantity' => 18,
                 'description' => 'Learn web development'
             ],
             [
                 'name' => 'Operating Systems',
-                'author' => 'Abraham Silberschatz',
+                'auther_id' => 5,
                 'price' => 55,
                 'quantity' => 6,
                 'description' => 'Operating system concepts'
             ],
             [
                 'name' => 'Computer Networks',
-                'author' => 'Andrew Tanenbaum',
+                'auther_id' => 5,
                 'price' => 40,
                 'quantity' => 9,
                 'description' => 'Learn computer networks'

@@ -34,7 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     Route::get('searchBookByName', [BookController::class, 'searchBookByName']);
-    Route::get('searchBookByAuthor', [BookController::class, 'searchBookByAuthor']);
+    Route::get('searchBookByAuther', [BookController::class, 'searchBookByAuther']);
     Route::get('searchBookByCategory/{CategoryId}', [BookController::class, 'searchBookByCategory']);
 
 
@@ -55,6 +55,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('addToFavorite/{bookId}', [BookController::class, 'addToFavorite']);
     Route::delete('removeFromFavorite/{bookId}', [BookController::class, 'removeFromFavorite']);
     Route::get('getFavoriteBooks', [BookController::class, 'getFavoriteBooks']);
-    Route::get('booksCategories', [BookController::class, 'getBooksWithCategories']);
+    // Route::get('booksCategories', [BookController::class, 'getBooksWithCategories']);
     Route::get('getCategories', [BookController::class, 'getCategories']);
 });

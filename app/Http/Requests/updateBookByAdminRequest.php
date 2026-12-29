@@ -24,10 +24,10 @@ class updateBookByAdminRequest extends FormRequest
     {
         return [
             'name' => 'string|sometimes',
-            'author' => 'string|sometimes',
             'price' => 'integer|sometimes',
+            'auther_id' => 'sometimes|exists:authers,id',
             'quantity' => 'integer|sometimes',
-            'description' => 'nullable|sometimes' ,
+            'description' => 'nullable|sometimes',
             'categories_present' => 'sometimes|boolean',
             'categories' => 'sometimes|array',
             'categories.*' => 'exists:categories,id',

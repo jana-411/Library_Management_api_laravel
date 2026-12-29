@@ -24,8 +24,8 @@ class AddBookRequest extends FormRequest
     {
         return [
             'name' => 'string|required',
-            'author' => 'string|required',
             'price' => 'integer|required',
+            'auther_id' => 'required|exists:authers,id',
             'quantity' => 'integer|required',
             'description' => 'nullable|string|max:255',
             'categories' => ['required', 'array'],
