@@ -52,7 +52,7 @@
         <th class="px-6 py-3">الاسم</th>
         <th class="px-6 py-3">المؤلف</th>
         <th class="px-6 py-3">السعر</th>
-        <th class="px-6 py-3">تاريخ الإرجاع</th>
+        <th class="px-6 py-3"> تاريخ الإرجاع المتوقع</th>
     </tr>
 </thead>
             <tbody class="divide-y divide-[#183B32]/10">
