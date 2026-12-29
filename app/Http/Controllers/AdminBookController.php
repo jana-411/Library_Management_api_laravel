@@ -81,7 +81,8 @@ public function books(Request $request)
         ->when($search !== '', function ($query) use ($search) {
             $query->where(function ($query) use ($search) {
                 $query->where('name', 'like', "%{$search}%")
-                    ->orWhere('author', 'like', "%{$search}%");
+                   ->orWhereHas('auther', function ($query) use ($search) {
+    $query->where('name', 'like', "%{$search}%");});
             });
         })
         ->when($categoryId, function ($query) use ($categoryId) {
@@ -89,6 +90,7 @@ public function books(Request $request)
                 $query->where('categories.id', $categoryId);
             });
         })
+        ->with('auther')
         ->orderBy('id')
         ->get();
 
