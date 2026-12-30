@@ -116,14 +116,14 @@ public function books(Request $request)
     return view('admin.books.create', compact('categories', 'authors'));
 }
 
-     public function storeBook(AddBookRequest $request)
+
+public function storeBook(AddBookRequest $request)
 {
     $data = $request->validated();
 
     $categories = $data['categories'];
-    $author_id=$data['auther_id'];
+
     unset($data['categories']);
-    unset($data['auther_id']);
 
     if ($request->hasFile('image')) {
         $data['image'] = $request->file('image')
@@ -132,11 +132,12 @@ public function books(Request $request)
         $data['image'] = null;
     }
 
-    DB::transaction(function () use ($data, $categories,$author_id) {
-        $book=Book::create($data);
+    DB::transaction(function () use ($data, $categories) {
+
+        $book = Book::create($data);
+
         $book->categories()->attach($categories);
-        $book->auther()->associate($author_id);
-        $book->save();
+
     });
 
     return redirect()
