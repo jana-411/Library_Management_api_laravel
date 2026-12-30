@@ -10,7 +10,6 @@ class AdminAuthorController extends Controller
     public function authors()
 {
     $authors = Auther::all();
-
     return view('admin.authors.index', compact('authors'));
 }
 public function createAuthor()

@@ -27,6 +27,7 @@ class UserController extends Controller
             'otp_code' => $otp,
             'otp_expires_at' => now()->addMinutes(5),
         ]);
+        
         Mail::to($user->email)->send(new VerifyMail($user->otp_code));
 
         return response()->json([
